@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unstable Lock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --bg-color: #1a1a1a;
+            --form-bg: #2a2a2a;
+            --text-color: #f0f0f0;
+            --primary-color: #00ffcc; /* Neon Teal */
+            --error-color: #ff3366;  /* Neon Pink */
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .login-container {
+            background-color: var(--form-bg);
+            border: 2px solid var(--primary-color);
+            padding: 2.5rem 3rem;
+            border-radius: 5px;
+            width: 400px;
+            height: 400px; /* Fixed height is important for the effect */
+            text-align: center;
+            position: relative; /* Crucial for positioning the button */
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.3);
+            box-sizing: border-box;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            letter-spacing: 1px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            background: #111;
+            border: 1px solid var(--primary-color);
+            color: var(--text-color);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .input-group input:focus {
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        #loginButton {
+            width: 150px; /* Fixed width for stable calculation */
+            height: 50px; /* Fixed height */
+            padding: 12px;
+            background: var(--primary-color);
+            border: none;
+            color: #111;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            
+            /* This is the key part */
+            position: absolute;
+            top: 70%; /* Initial position */
+            left: 50%; /* Initial position */
+            transform: translate(-50%, -50%); /* Center it */
+            
+            /* No transition! We want it to move instantly. 
+               A fast transition can also be fun.
+            */
+            transition: all 0.05s linear;
+        }
+        
+        /* This class will be added by JS */
+        #loginButton.evasive:hover {
+             /* When it's evading, hovering is "bad" */
+            background-color: var(--error-color);
+            box-shadow: 0 0 20px var(--error-color);
+            color: var(--text-color);
+        }
+
+        #error-message {
+            margin-top: 1rem;
+            color: var(--error-color);
+            font-size: 1rem;
+            height: 20px; /* Reserve space */
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="login-container" id="loginBox">
+        
+        <h2>SYSTEM LOCK</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">NODE_ID:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">AUTH_KEY:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="button" id="loginButton">CONNECT</button>
+
+            <div id="error-message"></div>
+        </form>
+    </div>
+
+    <script>
+        const loginBox = document.getElementById('loginBox');
+        const loginButton = document.getElementById('loginButton');
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const errorMessage = document.getElementById('error-message');
+
+        let inputsReady = false;
+
+        function checkInputs() {
+            if (username.value.length > 2 && password.value.length > 2) {
+                if (!inputsReady) {
+                    // Only run this once
+                    inputsReady = true;
+                    errorMessage.textContent = "LOCK UNSTABLE. ACQUIRE TARGET.";
+                    loginButton.classList.add('evasive');
+                }
+            } else {
+                // Optional: reset if fields are cleared
+                if (inputsReady) {
+                    inputsReady = false;
+                    errorMessage.textContent = "";
+                    loginButton.classList.remove('evasive');
+                    // Reset button position
+                    loginButton.style.left = '50%';
+                    loginButton.style.top = '70%';
+                    loginButton.style.transform = 'translate(-50%, -50%)';
+                }
+            }
+        }
+
+        // Listen for typing in both fields
+        username.addEventListener('input', checkInputs);
+        password.addEventListener('input', checkInputs);
+
+        // The "weird" part
+        loginBox.addEventListener('mousemove', function(event) {
+            // Only run if the user has filled the inputs
+            if (!inputsReady) {
+                return;
+            }
+
+            // Get the bounding box of the container
+            const containerRect = loginBox.getBoundingClientRect();
+            
+            // Calculate mouse position *relative to the container*
+            const mouseX = event.clientX - containerRect.left;
+            const mouseY = event.clientY - containerRect.top;
+
+            // Get button dimensions
+            const btnWidth = loginButton.offsetWidth;
+            const btnHeight = loginButton.offsetHeight;
+
+            // Calculate the *inverse* position for the button
+            // We subtract the button's half-dimensions to keep it centered on the inverse point
+            let newLeft = (containerRect.width - mouseX) - (btnWidth / 2);
+            let newTop = (containerRect.height - mouseY) - (btnHeight / 2);
+
+            // Keep the button from escaping the container boundaries
+            newLeft = Math.max(0, Math.min(newLeft, containerRect.width - btnWidth));
+            newTop = Math.max(0, Math.min(newTop, containerRect.height - btnHeight));
+            
+            // Set the new position
+            // We use 'px' and no transform for direct positioning
+            loginButton.style.left = `${newLeft}px`;
+            loginButton.style.top = `${newTop}px`;
+            loginButton.style.transform = 'none'; // Override the initial centering
+        });
+
+        // Just in case the user somehow clicks it (e.g., with keyboard)
+        loginButton.addEventListener('click', function() {
+            if (inputsReady) {
+                errorMessage.textContent = "TARGET ACQUIRED. HOW?!";
+                loginButton.style.background = "#00ff00"; // Green for success
+            } else {
+                errorMessage.textContent = "INPUTS REQUIRED.";
+            }
+        });
+
+    </script>
+
+</body>
+</html>

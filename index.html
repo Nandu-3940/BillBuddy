@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BillBuddy - Bill Payment Reminder Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-bell"></i>
+            <h1>BillBuddy</h1>
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#reminders">My Reminders</a></li>
+                <li><a href="#chat">Chat</a></li>
+            </ul>
+        </div>
+        
+        <div class="burger-menu" id="burgerMenu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to BillBuddy</h1>
+            <p>Your personal assistant for managing bills and never missing a payment</p>
+            <div class="hero-buttons">
+                <a href="#reminders" class="cta-button">Manage Bill Reminders</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://via.placeholder.com/500x400" alt="BillBuddy Illustration">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        
+        <div class="service-cards">
+            <div class="service-card">
+                <div class="card-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Bill Reminders</h3>
+                <p>Get timely reminders for upcoming bills so you never miss a payment</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="card-icon">
+                    <i class="fas fa-calendar"></i>
+                </div>
+                <h3>Payment Scheduling</h3>
+                <p>Schedule your payments in advance and manage your payment calendar</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="card-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Budget Tracking</h3>
+                <p>Track your spending and get insights into your monthly bill expenses</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reminders Section -->
+    <section id="reminders" class="reminders-section">
+        <h2 class="section-title">My Bill Reminders</h2>
+        <p class="section-description">Keep track of all your upcoming bill payments and never miss a due date</p>
+        
+        <div id="notificationPermission" class="hidden">
+            <div class="notification-request">
+                <p>Enable notifications to receive bill payment reminders</p>
+                <button id="enableNotifications" class="cta-button">Enable Notifications</button>
+            </div>
+        </div>
+        
+        <div class="reminders-container">
+            <div class="reminder-form-container">
+                <div class="reminder-form-card">
+                    <h3>Add New Bill Reminder</h3>
+                    <form id="reminderForm" class="reminder-form">
+                        <div class="form-group floating-label-group">
+                            <input type="text" id="purpose" class="form-input" required>
+                            <label for="purpose">Purpose (e.g., Electricity Bill)</label>
+                            <i class="fas fa-file-alt input-icon"></i>
+                        </div>
+
+                        <div class="form-group floating-label-group">
+                            <input type="number" id="amount" class="form-input" min="0" step="0.01" required>
+                            <label for="amount">Amount (₹)</label>
+                            <i class="fas fa-rupee-sign input-icon"></i>
+                        </div>
+
+                        <div class="form-group floating-label-group">
+                            <input type="date" id="date" class="form-input" required>
+                            <label for="date">Due Date</label>
+                            <i class="fas fa-calendar input-icon"></i>
+                        </div>
+
+                        <div class="form-group floating-label-group">
+                            <input type="time" id="time" class="form-input" value="09:00" required>
+                            <label for="time">Reminder Time</label>
+                            <i class="fas fa-clock input-icon"></i>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <div class="category-selector">
+                                <select id="category" required>
+                                    <option value="" disabled selected>Select a category</option>
+                                    <option value="utilities" data-icon="fas fa-bolt">Utilities</option>
+                                    <option value="rent" data-icon="fas fa-home">Rent/Mortgage</option>
+                                    <option value="subscription" data-icon="fas fa-tv">Subscriptions</option>
+                                    <option value="credit" data-icon="fas fa-credit-card">Credit Card</option>
+                                    <option value="insurance" data-icon="fas fa-shield-alt">Insurance</option>
+                                    <option value="other" data-icon="fas fa-ellipsis-h">Other</option>
+                                </select>
+                                <div class="category-icon">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group floating-label-group">
+                            <textarea id="notes" class="form-input" rows="3"></textarea>
+                            <label for="notes">Notes (Optional)</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitReminderBtn">
+                            <i class="fas fa-plus"></i> Add Reminder
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="reminders-list-container">
+                <h3>Your Reminders</h3>
+                <ul id="reminderList" class="reminder-list">
+                    <li class="no-reminders" id="noReminders">
+                        <i class="fas fa-bell"></i>
+                        <p>No reminders yet. Add your first bill reminder!</p>
+                    </li>
+                </ul>
+                <div id="notificationAlert" class="hidden">
+                    <div class="notification-alert">
+                        <p id="notificationText"></p>
+                        <button id="closeNotification" class="close-btn">×</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Chat Section -->
+    <section id="chat" class="chat-section">
+        <h2 class="section-title">Chat with BillBuddy</h2>
+        <p class="section-description">Ask about your bills, set reminders, or get payment advice</p>
+        
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Chat messages will be added here dynamically -->
+            </div>
+            
+            <form id="chatForm" class="chat-input-form">
+                <input type="text" id="chatInput" placeholder="Type your message here...">
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to Stay on Top of Your Bills?</h2>
+        <p>BillBuddy is here to help you manage your payments and keep your finances organized.</p>
+        <div class="cta-buttons">
+            <a href="#reminders" class="cta-button">Start Adding Reminders</a>
+            <a href="#chat" class="cta-button secondary">Chat with BillBuddy</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BillBuddy</h3>
+                <p>Your bill payment reminder assistant</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reminders">My Reminders</a></li>
+                    <li><a href="#chat">Chat</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Important</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Disclaimer</h3>
+                <p>BillBuddy is a reminder tool and not a payment processor. You are responsible for making the actual payments to your service providers.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 BillBuddy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Reminder Popup -->
+    <div id="reminderPopup" class="reminder-popup hidden">
+        <div class="popup-content">
+            <h3><i class="fas fa-bell"></i> <span id="popupTitle">Bill Payment Reminder</span></h3>
+            <p id="popupMessage"></p>
+            <div class="popup-actions">
+                <button id="payPopupBtn" class="pay-popup-btn">Mark as Paid</button>
+                <button id="closePopupBtn" class="close-popup-btn">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
